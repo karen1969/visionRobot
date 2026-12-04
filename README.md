@@ -55,5 +55,5 @@ void loop() {
 }
 ```
 
-<img src="./arduino/images/segment7_interval.ino">
+<img src="https://github.com/karen1969/visionRobot/blob/main/arduino/images/7%EC%84%B8%EA%B7%B8%EB%A8%BC%ED%8A%B8%EC%88%AB%EC%9E%90%EC%B6%9C%EB%A0%A5.drawio.png">
 
