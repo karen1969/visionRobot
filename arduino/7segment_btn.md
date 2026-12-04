@@ -43,9 +43,11 @@ void timeDisp(int count){
 }
 
 void loop() {
+  // 버튼 상태 확인
   int state = digitalRead(BTN_PIN);
   delay(100);
 
+  // 버튼이 눌린상태이면
   if ( state == LOW ) {
     count = ++count % 10;
     timeDisp(count);
