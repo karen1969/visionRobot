@@ -126,3 +126,75 @@ void loop() {
 
 
 ```
+
+
+### ISR 방식으로 버튼 처리
+```c
+
+int SEG_PIN[7] = {3,4,5,6,7,8,9};
+int BTN_PIN = 2;
+int count = 0;
+
+volatile bool pressed = false;
+
+//0~10 숫자 표현
+const int digitArr[10][7] = {
+  {0,0,0,0,0,0,1},    //0
+  {1,0,0,1,1,1,1},    //1
+  {0,0,1,0,0,1,0},    //2
+  {0,0,0,0,1,1,0},    //3
+  {1,0,0,1,1,0,0},    //4
+  {0,1,0,0,1,0,0},    //5
+  {0,1,0,0,0,0,0},    //6
+  {0,0,0,1,1,1,1},    //7
+  {0,0,0,0,0,0,0},    //8
+  {0,0,0,0,1,0,0},    //9
+};
+
+void onPress(){
+  pressed = true;
+}
+
+void setup() {
+  // input 모드
+  pinMode(BTN_PIN, INPUT_PULLUP);
+
+  // output 모드
+  for(int pin=3; pin<=9; pin++){
+    pinMode(pin, OUTPUT);  
+  }
+
+  // 세그먼트 꺼짐
+  for(int pin=3; pin<=9; pin++){
+    digitalWrite(pin, HIGH);
+  } 
+
+  // 인터럽트 지정
+  attachInterrupt(
+      digitalPinToInterrupt(2),    // 이벤트 타겟( 인터럽트를 사용할 디지털 핀번호)
+      onPress,                     // 이벤트 핸들러(ISR) : 인터럽트 발생 시 실행할 함수
+      FALLING                      // 이벤트 타입: FALLING, RISING, CHANGE, ROW 
+    );
+}
+
+//지정된 숫자 출력
+void timeDisp(int count){
+    for(int j=0; j<7; j++) {
+      digitalWrite(SEG_PIN[j], digitArr[count][j]); 
+    }
+}
+
+void loop() {
+  if(pressed) {
+    delay(50);
+    if( digitalRead(BTN_PIN) == LOW) {  //채터링 현상 해결. delay후에 한번 더 상태 확인
+        count = ++count % 10;
+        timeDisp(count);
+    } 
+    pressed = false;
+  }
+
+  // 다른 작업 처리
+  //delay(1);
+}
+```
